@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quote Generator</title>
+<style>
+body{font-family:Arial;text-align:center;padding:30px;background:#f4f4f4}
+.box{background:white;padding:25px;border-radius:10px;max-width:600px;margin:auto}
+button{padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:5px;cursor:pointer}
+.card{background:#eee;padding:10px;margin:10px 0;border-radius:8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Quote Generator with History</h1>
+{% if message %}<p>{{ message }}</p>{% endif %}
+{% if quote %}
+<h2>"{{ quote }}"</h2>
+<p>- {{ author }}</p>
+{% endif %}
+<a href="/"><button>New Quote</button></a>
+<h3>Last 10 History</h3>
+{% for q in history %}
+<div class="card"><b>{{ q['text'] }}</b><br>- {{ q['author'] }} | {{ q['fetched_at'] }}</div>
+{% endfor %}
+</div>
+</body>
+</html>
